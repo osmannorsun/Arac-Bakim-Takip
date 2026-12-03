@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: arac-bakim-takip
+    runtime: docker
+    plan: free
+    healthCheckPath: /_stcore/health
+    autoDeploy: true
+    envVars:
+      - key: ARAC_DB_PATH
+        value: /app/data/arac_bakim.db
+      - key: ARAC_LOG_LEVEL
+        value: INFO
