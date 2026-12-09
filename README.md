@@ -39,6 +39,16 @@ Tarayıcı: http://localhost:8501 · Loglar: `docker logs arac-bakim`
 ### Bulut (Render)
 `render.yaml` ile Docker tabanlı Web Service olarak yayınlanır. Başlatma komutu `Dockerfile` içindedir ve Render'ın verdiği `PORT` değişkenini kullanır.
 
+### Sürekli Entegrasyon (GitHub Actions)
+`.github/workflows/ci.yml` her `push` işleminde ve `main`'e açılan her Pull Request'te çalışır:
+Python 3.12 kurulur, `requirements-dev.txt` yüklenir ve `pytest` koşulur; testler geçerse
+Docker image'ı derlenir. Sonuçlar GitHub'da **Actions** sekmesinde görünür.
+
+### Git Akışı
+Değişiklikler `feature/<kart-no>-<ad>` dallarında yapılır ve Pull Request ile `main`'e
+birleştirilir. Adımlar ve PR şablonu: [docs/git-workflow.md](docs/git-workflow.md).
+Docker kullanım notları: [docs/docker-notlari.md](docs/docker-notlari.md).
+
 ## Ortam Değişkenleri
 | Değişken | Varsayılan | Açıklama |
 |---|---|---|
@@ -60,8 +70,9 @@ src/
   stats_service.py      Dashboard istatistikleri
   logger.py             Loglama
   ui/                   Streamlit sayfaları
-tests/                  Pytest (birim + duman testleri)
-docs/                   Gereksinimler, mimari, ER diyagramı, kanıtlar
+tests/                  Pytest (birim, duman, CI/Docker yapılandırma testleri)
+docs/                   Gereksinimler, mimari, ER diyagramı, Git akışı, Docker notları
+.github/                CI iş akışı ve Pull Request şablonu
 ```
 Detaylar: [docs/architecture.md](docs/architecture.md), [docs/er-diagram.md](docs/er-diagram.md)
 
