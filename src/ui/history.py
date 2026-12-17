@@ -29,7 +29,8 @@ def render():
     with st.expander("Kayıt detayı / silme"):
         rec = st.selectbox(
             "Kayıt", records,
-            format_func=lambda r: f"{r['maintenance_date']} - {r['plate']} - {r['maintenance_type']}")
+            format_func=lambda r: (f"{r['maintenance_date']} - {r['plate']} - "
+                                   f"{r['maintenance_type']}"))
         st.json({k: v for k, v in rec.items() if k not in ("created_at",)})
         if st.button("Bu bakım kaydını sil"):
             try:

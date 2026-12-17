@@ -8,5 +8,10 @@ services:
     envVars:
       - key: ARAC_DB_PATH
         value: /app/data/arac_bakim.db
+      - key: ARAC_LOG_DIR
+        value: /app/logs
       - key: ARAC_LOG_LEVEL
         value: INFO
+      # Ücretsiz planda disk geçici: boş açılan veritabanı demo verisiyle doldurulur
+      - key: ARAC_SEED_DEMO
+        value: "1"

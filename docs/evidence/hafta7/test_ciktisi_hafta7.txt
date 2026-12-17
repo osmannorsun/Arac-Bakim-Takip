@@ -1,0 +1,128 @@
+# Komut: python -m pytest -v --cov=src --cov=app (zip temiz klasöre açıldı, 2026-12-17 23:21 TSİ)
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python3
+rootdir: /tmp/arac_clean/Arac-Bakim-Takip-main
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.15.1, platformdirs-4.13.5, cov-7.1.0
+collecting ... collected 91 items
+
+tests/test_app_smoke.py::test_pages_render_without_exception[\U0001f4ca Ana Panel] PASSED [  1%]
+tests/test_app_smoke.py::test_pages_render_without_exception[\U0001f697 Ara\xe7lar] PASSED [  2%]
+tests/test_app_smoke.py::test_pages_render_without_exception[\U0001f6e0\ufe0f Bak\u0131m Ekle] PASSED [  3%]
+tests/test_app_smoke.py::test_pages_render_without_exception[\U0001f4dc Bak\u0131m Ge\xe7mi\u015fi] PASSED [  4%]
+tests/test_app_smoke.py::test_pages_render_without_exception[\u23f0 Hat\u0131rlatmalar] PASSED [  5%]
+tests/test_ci_workflow.py::test_tc01_workflow_file_is_valid_yaml_with_jobs PASSED [  6%]
+tests/test_ci_workflow.py::test_tc02_triggers_on_push PASSED             [  7%]
+tests/test_ci_workflow.py::test_tc03_triggers_on_pull_request_to_main PASSED [  8%]
+tests/test_ci_workflow.py::test_tc04_push_is_not_limited_to_main PASSED  [  9%]
+tests/test_ci_workflow.py::test_tc05_python_version_matches_dockerfile PASSED [ 10%]
+tests/test_ci_workflow.py::test_tc06_test_job_installs_dev_requirements_and_runs_pytest PASSED [ 12%]
+tests/test_ci_workflow.py::test_tc07_dev_requirements_content PASSED     [ 13%]
+tests/test_ci_workflow.py::test_tc08_docker_job_depends_on_tests PASSED  [ 14%]
+tests/test_ci_workflow.py::test_tc09_failures_cannot_be_masked PASSED    [ 15%]
+tests/test_ci_workflow.py::test_tc10_pytest_finds_tests_with_repo_config PASSED [ 16%]
+tests/test_cloud_config.py::test_tc28_render_service_is_docker_web_with_health_path PASSED [ 17%]
+tests/test_cloud_config.py::test_tc29_render_env_vars_are_known_to_config PASSED [ 18%]
+tests/test_cloud_config.py::test_tc30_render_paths_match_dockerfile PASSED [ 19%]
+tests/test_cloud_config.py::test_tc31_port_comes_from_platform PASSED    [ 20%]
+tests/test_cloud_config.py::test_tc32_seed_flag_parsing[None-False] PASSED [ 21%]
+tests/test_cloud_config.py::test_tc32_seed_flag_parsing[-False] PASSED   [ 23%]
+tests/test_cloud_config.py::test_tc32_seed_flag_parsing[0-False] PASSED  [ 24%]
+tests/test_cloud_config.py::test_tc32_seed_flag_parsing[hay\u0131r-False] PASSED [ 25%]
+tests/test_cloud_config.py::test_tc32_seed_flag_parsing[1-True] PASSED   [ 26%]
+tests/test_cloud_config.py::test_tc32_seed_flag_parsing[true-True] PASSED [ 27%]
+tests/test_cloud_config.py::test_tc32_seed_flag_parsing[ EVET -True] PASSED [ 28%]
+tests/test_cloud_config.py::test_tc33_seed_loads_once_into_empty_db PASSED [ 29%]
+tests/test_cloud_config.py::test_tc34_seed_never_touches_existing_data PASSED [ 30%]
+tests/test_cloud_config.py::test_tc35_seed_shows_overdue_and_upcoming_reminders PASSED [ 31%]
+tests/test_cloud_config.py::test_tc36_app_bootstrap_seeds_only_when_enabled PASSED [ 32%]
+tests/test_cloud_config.py::test_tc37_starts_with_render_environment PASSED [ 34%]
+tests/test_container_runtime.py::test_tc24_cmd_from_dockerfile_serves_health_endpoint PASSED [ 35%]
+tests/test_container_runtime.py::test_tc25_healthcheck_command_passes_while_server_is_up PASSED [ 36%]
+tests/test_container_runtime.py::test_tc26_healthcheck_path_really_is_the_health_endpoint PASSED [ 37%]
+tests/test_container_runtime.py::test_tc27_healthcheck_command_fails_when_nothing_listens PASSED [ 38%]
+tests/test_docker_config.py::test_tc11_dockerfile_uses_python_312_base PASSED [ 39%]
+tests/test_docker_config.py::test_tc12_dependencies_installed_before_source_copy PASSED [ 40%]
+tests/test_docker_config.py::test_tc13_pip_install_uses_requirements_without_cache PASSED [ 41%]
+tests/test_docker_config.py::test_tc14_copied_sources_exist_and_cover_app_imports PASSED [ 42%]
+tests/test_docker_config.py::test_tc15_runs_as_non_root_user PASSED      [ 43%]
+tests/test_docker_config.py::test_tc16_env_vars_are_read_by_config PASSED [ 45%]
+tests/test_docker_config.py::test_tc17_database_lives_on_declared_volume PASSED [ 46%]
+tests/test_docker_config.py::test_tc18_expose_matches_default_port PASSED [ 47%]
+tests/test_docker_config.py::test_tc19_cmd_starts_streamlit_headless_on_all_interfaces PASSED [ 48%]
+tests/test_docker_config.py::test_tc20_healthcheck_uses_streamlit_health_endpoint PASSED [ 49%]
+tests/test_docker_config.py::test_tc21_dockerignore_excludes_secrets_and_keeps_required_files PASSED [ 50%]
+tests/test_docker_config.py::test_tc22_parser_handles_continuations_and_comments PASSED [ 51%]
+tests/test_docker_config.py::test_tc23_is_ignored_negative_cases PASSED  [ 52%]
+tests/test_logging.py::test_tc38_logs_go_to_console_and_file PASSED      [ 53%]
+tests/test_logging.py::test_tc39_level_filters_and_setup_is_idempotent PASSED [ 54%]
+tests/test_logging.py::test_tc40_unwritable_log_dir_falls_back_to_console PASSED [ 56%]
+tests/test_logging.py::test_tc41_important_operations_are_logged PASSED  [ 57%]
+tests/test_logging.py::test_tc42_duplicate_plate_logged_on_add_and_update PASSED [ 58%]
+tests/test_logging.py::test_tc43_database_error_logged_with_traceback PASSED [ 59%]
+tests/test_logging.py::test_tc44_ui_errors_are_logged PASSED             [ 60%]
+tests/test_logging.py::test_tc45_demo_seed_is_logged PASSED              [ 61%]
+tests/test_maintenance_service.py::test_add_and_history_sorted_desc PASSED [ 62%]
+tests/test_maintenance_service.py::test_unknown_vehicle PASSED           [ 63%]
+tests/test_maintenance_service.py::test_invalid_record_not_saved PASSED  [ 64%]
+tests/test_maintenance_service.py::test_vehicle_km_updated_but_never_decreases PASSED [ 65%]
+tests/test_maintenance_service.py::test_total_cost PASSED                [ 67%]
+tests/test_maintenance_service.py::test_cascade_delete PASSED            [ 68%]
+tests/test_maintenance_service.py::test_delete_record PASSED             [ 69%]
+tests/test_reminders.py::test_upcoming_by_date PASSED                    [ 70%]
+tests/test_reminders.py::test_overdue_by_date PASSED                     [ 71%]
+tests/test_reminders.py::test_far_future_not_listed PASSED               [ 72%]
+tests/test_reminders.py::test_km_based_upcoming PASSED                   [ 73%]
+tests/test_reminders.py::test_km_based_overdue PASSED                    [ 74%]
+tests/test_reminders.py::test_newer_record_supersedes_old_reminder PASSED [ 75%]
+tests/test_reminders.py::test_stats PASSED                               [ 76%]
+tests/test_validators.py::test_normalize_plate PASSED                    [ 78%]
+tests/test_validators.py::test_valid_vehicle PASSED                      [ 79%]
+tests/test_validators.py::test_invalid_plate[] PASSED                    [ 80%]
+tests/test_validators.py::test_invalid_plate[ABC123] PASSED              [ 81%]
+tests/test_validators.py::test_invalid_plate[99ABC123] PASSED            [ 82%]
+tests/test_validators.py::test_invalid_plate[34\xc7\u011e123] PASSED     [ 83%]
+tests/test_validators.py::test_invalid_plate[34A1] PASSED                [ 84%]
+tests/test_validators.py::test_vehicle_collects_all_errors PASSED        [ 85%]
+tests/test_validators.py::test_year_and_km_bounds PASSED                 [ 86%]
+tests/test_validators.py::test_parse_date PASSED                         [ 87%]
+tests/test_validators.py::test_valid_maintenance PASSED                  [ 89%]
+tests/test_validators.py::test_maintenance_future_date_rejected PASSED   [ 90%]
+tests/test_validators.py::test_maintenance_negative_cost_and_km PASSED   [ 91%]
+tests/test_validators.py::test_next_before_current_rejected PASSED       [ 92%]
+tests/test_vehicle_service.py::test_add_and_list PASSED                  [ 93%]
+tests/test_vehicle_service.py::test_duplicate_plate PASSED               [ 94%]
+tests/test_vehicle_service.py::test_invalid_input_not_saved PASSED       [ 95%]
+tests/test_vehicle_service.py::test_get_not_found PASSED                 [ 96%]
+tests/test_vehicle_service.py::test_update PASSED                        [ 97%]
+tests/test_vehicle_service.py::test_update_to_existing_plate_fails PASSED [ 98%]
+tests/test_vehicle_service.py::test_delete PASSED                        [100%]
+
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.13.18-final-0 _______________
+
+Name                         Stmts   Miss  Cover
+------------------------------------------------
+app.py                          26      3    88%
+src/__init__.py                  0      0   100%
+src/config.py                   13      0   100%
+src/database.py                 33      3    91%
+src/exceptions.py                9      0   100%
+src/logger.py                   31      2    94%
+src/maintenance_service.py      41      0   100%
+src/reminder_service.py         36      0   100%
+src/seed.py                     24      0   100%
+src/stats_service.py            12      0   100%
+src/ui/__init__.py               0      0   100%
+src/ui/common.py                27      8    70%
+src/ui/dashboard.py             26      0   100%
+src/ui/history.py               29     19    34%
+src/ui/maintenance.py           32     20    38%
+src/ui/reminders.py             23      5    78%
+src/ui/vehicles.py              55     30    45%
+src/validators.py               92     14    85%
+src/vehicle_service.py          42      0   100%
+------------------------------------------------
+TOTAL                          551    104    81%
+============================== 91 passed in 9.78s ==============================

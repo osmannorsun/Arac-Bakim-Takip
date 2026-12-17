@@ -51,6 +51,13 @@ def get_connection(db_path=None):
     try:
         yield conn
         conn.commit()
+    except sqlite3.IntegrityError:
+        conn.rollback()      # beklenen durum (ör. mükerrer plaka); çağıran taraf loglar
+        raise
+    except sqlite3.Error:
+        conn.rollback()
+        log.exception("Veritabanı hatası (%s)", path)      # Kart #20
+        raise
     except Exception:
         conn.rollback()
         raise
