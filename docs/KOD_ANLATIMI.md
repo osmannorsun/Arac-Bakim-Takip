@@ -1,6 +1,25 @@
-# Kod Anlatımı — Hafta 6 (Kart #15, #16, #17)
+# Kod Anlatımı — Hafta 6–7 (Kart #15–#20)
 
 Sunumda kullanılacak kısa özet: **modül → ne yapar → sunumda ne söylenir**.
+
+## Kart #18 — Bulut dağıtımı için yapılandırma
+| Modül | Ne yapar | Sunumda ne söylenir |
+|---|---|---|
+| `render.yaml` | Render'a Docker web servisi, ücretsiz plan, sağlık yolu ve ortam değişkenlerini tanımlar | "Render bu dosyayı okuyup servisi kendisi kurar; panelde elle ayar yapmıyoruz." |
+| `src/seed.py` | `ARAC_SEED_DEMO=1` iken boş veritabanına 3 araç, 5 bakım yükler; tarihler bugüne göre | "Ücretsiz planda disk geçici, servis uyuyunca SQLite silinir. Demo her açılışta dolu ve hatırlatmalar canlı görünür." |
+| `src/config.py` → `seed_demo_enabled` | Bayrağı çağrı anında okur, varsayılan kapalı | "Yerelde kendi verinize asla demo karışmaz; yalnızca Render'da açık." |
+| `tests/test_cloud_config.py` | TC-28…TC-37: render.yaml ↔ Dockerfile ↔ config tutarlılığı, demo verisi, Render ortamıyla açılış | "render.yaml'da bir değişken adını yanlış yazarsak test yakalıyor; bilerek bozup denedik." |
+
+## Kart #20 — Loglama ve izleme
+| Modül | Ne yapar | Sunumda ne söylenir |
+|---|---|---|
+| `src/logger.py` | Konsol (stdout) + `logs/app.log` (dönen dosya); tekrar kurulumda handler çoğaltmaz | "Render'ın Logs ekranı konsolu gösterir; yerelde dosyaya da yazıyoruz." |
+| `src/database.py` | Beklenmeyen veritabanı hatalarını ERROR + traceback ile loglar | "Mükerrer plaka gibi beklenen durumlar WARNING; gerçek hatalar ERROR." |
+| `src/ui/common.py` → `show_error` | Kullanıcıya gösterilen doğrulama/uygulama hatalarını WARNING olarak loglar | "Kullanıcının gördüğü her hata logda da iz bırakıyor." |
+| `tests/test_logging.py` | TC-38…TC-45: konsol+dosya, seviye, yazılamayan klasör, işlem/hata logları | "Log klasörü açılamazsa uygulama çökmüyor, konsola devam ediyor." |
+
+## Kart #19 — Buluta dağıtım
+Kod değil, işlem: adımlar `docs/deploy-render.md`. Canlı URL ve Render Logs ekranı dağıtımdan sonra alınır.
 
 ## Kart #16 — GitHub Actions ile otomatik test
 | Modül | Ne yapar | Sunumda ne söylenir |
@@ -30,3 +49,8 @@ Sunumda kullanılacak kısa özet: **modül → ne yapar → sunumda ne söyleni
 - Workflow'un GitHub'daki **gerçek** koşusu (Actions yeşil tik) ve `docker build/run` çıktıları,
   kodu yazan ortamda doğrulanamadı; sizin depoda/makinenizde alınmalıdır.
 - Feature branch, PR ve merge (kart #15) elle yapılır; bu belgeler yalnızca süreci tanımlar.
+- Render'a gerçek dağıtım (kart #19) ve Render Logs ekranı bu belgeleri yazan ortamda yapılamadı;
+  `docs/evidence/hafta7` içindeki görüntüler uygulamanın Render ortam değişkenleriyle **yerelde**
+  çalıştırılmasından alındı. Canlı URL ve canlı loglar dağıtımdan sonra eklenmeli.
+- Render ücretsiz planında canlıda girilen kayıtlar servis uyuyunca kaybolur; demo verisi bu yüzden var.
+- Testler artık repo klasörüne `data/arac_bakim.db` ve `logs/` yazmıyor (duman testinin yalıtımı düzeltildi).

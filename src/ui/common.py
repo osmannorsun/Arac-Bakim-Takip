@@ -15,8 +15,10 @@ def vehicle_label(v: dict) -> str:
 def show_error(exc: Exception) -> None:
     """Kullanıcıya anlaşılır hata göster (NFR-04); beklenmeyen hataları logla."""
     if isinstance(exc, ValidationError):
+        log.warning("Doğrulama hatası: %s", "; ".join(exc.errors))      # Kart #20
         st.error("Lütfen şu hataları düzeltin:\n\n" + "\n".join(f"- {e}" for e in exc.errors))
     elif isinstance(exc, AppError):
+        log.warning("%s: %s", type(exc).__name__, exc)
         st.error(str(exc))
     else:
         log.exception("Beklenmeyen hata")

@@ -38,6 +38,8 @@ Tarayıcı: http://localhost:8501 · Loglar: `docker logs arac-bakim`
 
 ### Bulut (Render)
 `render.yaml` ile Docker tabanlı Web Service olarak yayınlanır. Başlatma komutu `Dockerfile` içindedir ve Render'ın verdiği `PORT` değişkenini kullanır.
+Ücretsiz planda disk geçici olduğu için `ARAC_SEED_DEMO=1` ile boş açılan veritabanı demo verisiyle doldurulur.
+Adımlar ve kısıtlar: [docs/deploy-render.md](docs/deploy-render.md).
 
 ### Sürekli Entegrasyon (GitHub Actions)
 `.github/workflows/ci.yml` her `push` işleminde ve `main`'e açılan her Pull Request'te çalışır:
@@ -55,6 +57,7 @@ Docker kullanım notları: [docs/docker-notlari.md](docs/docker-notlari.md).
 | `ARAC_DB_PATH` | `data/arac_bakim.db` | SQLite dosya yolu |
 | `ARAC_LOG_DIR` | `logs` | Log klasörü |
 | `ARAC_LOG_LEVEL` | `INFO` | Log seviyesi |
+| `ARAC_SEED_DEMO` | kapalı | `1` ise boş veritabanı demo verisiyle doldurulur (Render'da açık) |
 | `PORT` | `8501` | Docker/Cloud port |
 
 ## Proje Yapısı
@@ -68,7 +71,8 @@ src/
   maintenance_service.py Bakım kayıtları, geçmiş, maliyet
   reminder_service.py   Yaklaşan/gecikmiş bakım mantığı
   stats_service.py      Dashboard istatistikleri
-  logger.py             Loglama
+  logger.py             Loglama (konsol = cloud logları + logs/app.log)
+  seed.py               Demo verisi (ARAC_SEED_DEMO)
   ui/                   Streamlit sayfaları
 tests/                  Pytest (birim, duman, CI/Docker yapılandırma testleri)
 docs/                   Gereksinimler, mimari, ER diyagramı, Git akışı, Docker notları

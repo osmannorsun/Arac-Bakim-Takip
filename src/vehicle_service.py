@@ -49,6 +49,7 @@ def update_vehicle(vehicle_id, plate, brand, model, year, km, db_path=None) -> N
                 (data["plate"], data["brand"], data["model"], data["year"], data["km"], vehicle_id),
             )
     except sqlite3.IntegrityError:
+        log.warning("Güncellemede mükerrer plaka: id=%s plaka=%s", vehicle_id, data["plate"])
         raise DuplicateError(f"{data['plate']} plakalı başka bir araç zaten kayıtlı.")
     log.info("Araç güncellendi: id=%s", vehicle_id)
 

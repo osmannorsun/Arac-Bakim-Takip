@@ -1,0 +1,25 @@
+2026-12-17 23:20:15.822 Uvicorn server started on 0.0.0.0:8502
+2026-12-17 23:20:16.106 Did not auto detect external IP.
+Please go to https://docs.streamlit.io/ for debugging hints.
+
+  You can now view your Streamlit app in your browser.
+
+  Local URL: http://localhost:8502
+  Network URL: http://192.0.2.2:8502
+
+2026-12-17 23:20:19,827 | INFO     | arac.database | Veritabanı hazır: /tmp/arac_render_like/data/arac_bakim.db
+2026-12-17 23:20:19,830 | INFO     | arac.vehicle | Araç eklendi: id=1 plaka=34ABC123
+2026-12-17 23:20:19,831 | INFO     | arac.vehicle | Araç eklendi: id=2 plaka=06DEF456
+2026-12-17 23:20:19,832 | INFO     | arac.vehicle | Araç eklendi: id=3 plaka=35GHI789
+2026-12-17 23:20:19,835 | INFO     | arac.maintenance | Bakım eklendi: id=1 araç=1 tür=Periyodik Bakım
+2026-12-17 23:20:19,837 | INFO     | arac.maintenance | Bakım eklendi: id=2 araç=1 tür=Lastik Değişimi
+2026-12-17 23:20:19,841 | INFO     | arac.maintenance | Bakım eklendi: id=3 araç=2 tür=Yağ Değişimi
+2026-12-17 23:20:19,842 | INFO     | arac.maintenance | Bakım eklendi: id=4 araç=2 tür=Muayene
+2026-12-17 23:20:19,844 | INFO     | arac.maintenance | Bakım eklendi: id=5 araç=3 tür=Fren Bakımı
+2026-12-17 23:20:19,844 | INFO     | arac.seed | Demo verisi yüklendi: 3 araç, 5 bakım kaydı
+2026-12-17 23:20:19,844 | INFO     | arac.app | Uygulama başlatıldı
+2026-12-17 23:20:30,916 | INFO     | arac.vehicle | Araç eklendi: id=4 plaka=34LOG2026
+2026-12-17 23:20:33,769 | WARNING  | arac.ui | Doğrulama hatası: Plaka geçersiz (örnek: 34ABC123, Türkçe karakter kullanmayın).; Marka zorunludur.; Model zorunludur.
+2026-12-17 23:20:36,701 | WARNING  | arac.vehicle | Mükerrer plaka denemesi: 34ABC123
+2026-12-17 23:20:36,701 | WARNING  | arac.ui | DuplicateError: 34ABC123 plakalı araç zaten kayıtlı.
+  Stopping...
