@@ -4,6 +4,7 @@ import streamlit as st
 
 from src import config
 from src.reminder_service import get_reminders
+from src.ui.common import display_df
 
 COLS = {"plate": "Plaka", "vehicle": "Araç", "maintenance_type": "Bakım Türü",
         "next_maintenance_date": "Sonraki Tarih", "next_maintenance_km": "Sonraki Km",
@@ -11,7 +12,7 @@ COLS = {"plate": "Plaka", "vehicle": "Araç", "maintenance_type": "Bakım Türü
 
 
 def _table(items):
-    return pd.DataFrame(items)[list(COLS)].rename(columns=COLS)
+    return display_df(pd.DataFrame(items)[list(COLS)]).rename(columns=COLS)
 
 
 def render():

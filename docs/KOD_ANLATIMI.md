@@ -1,6 +1,20 @@
-# Kod Anlatımı — Hafta 6–7 (Kart #15–#20)
+# Kod Anlatımı — Hafta 6–8 (Kart #15–#23)
 
 Sunumda kullanılacak kısa özet: **modül → ne yapar → sunumda ne söylenir**.
+
+## Kart #21 — Son entegrasyon ve regresyon testleri
+| Modül | Ne yapar | Sunumda ne söylenir |
+|---|---|---|
+| `tests/test_regression.py` | TC-46…TC-53: arayüzü AppTest ile sürer (araç → bakım → geçmiş → hatırlatma → panel), hatalı giriş, 5 sayfa demo verisiyle, silme sonrası tutarlılık, saat dilimi | "Testler servisleri değil gerçek sayfaları da deniyor: form dolduruyor, düğmeye basıyor." |
+| `src/ui/common.py` → `display_df` | Tablolarda boş hücreyi "None" yerine "—" gösterir | "Bu hatayı canlıda gördük, testle yakaladık, düzelttik; testin hatayı yakaladığını kodu bozarak doğruladık." |
+| `src/timeutil.py` | UTC kayıt zamanını yerel saate çevirir (`ARAC_TZ`) | "Canlıda kayıt saati 3 saat geri görünüyordu; Render UTC çalışıyor." |
+| Canlı doğrulama | Render'da sağlık, araç, bakım, geçmiş, hatırlatma denendi | "Lokal ve canlı aynı sonucu verdi: 3 araç, 5 bakım, 20.200 ₺." |
+
+## Kart #22 — Teknik dokümantasyon
+`README.md` (canlı adres, teknolojiler, kurulum, bilinen sınırlar), `docs/architecture.md` (dağıtım/izleme akışı).
+
+## Kart #23 — Son sürüm ve demo
+`CHANGELOG.md` (v1.0.0), `docs/DEMO_SENARYOSU.md` (8 dakikalık akış, teknik çıktılar, olası sorular).
 
 ## Kart #18 — Bulut dağıtımı için yapılandırma
 | Modül | Ne yapar | Sunumda ne söylenir |
