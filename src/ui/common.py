@@ -43,8 +43,16 @@ def _display_value(value):
 
 
 def display_df(df: pd.DataFrame) -> pd.DataFrame:
-    """Boş (None/NaN) hücreleri ekranda "None" yerine "—" gösterecek şekilde doldurur (Kart #21)."""
-    return df.astype(object).apply(lambda col: col.map(_display_value))
+    """Boş (None/NaN) hücreleri ekranda "None" yerine "—" gösterecek şekilde doldurur (Kart #21).
+
+    "—" içeren sütun tamamen metne çevrilir: sayı ile metin karışık kalırsa Streamlit tabloyu
+    Arrow'a çeviremeyip her gösterimde hata loglar (Render Logs'ta görüldü).
+    """
+    out = df.astype(object).apply(lambda col: col.map(_display_value))
+    for column in out.columns:
+        if (out[column] == EMPTY).any():
+            out[column] = out[column].map(str)
+    return out
 
 
 def vehicles_df(vehicles: list) -> pd.DataFrame:

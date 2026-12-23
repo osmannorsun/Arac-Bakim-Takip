@@ -117,9 +117,22 @@ def test_tc49_display_df_replaces_missing_values():
     from src.ui.common import EMPTY, display_df
     df = pd.DataFrame({"km": [15000, None], "not": ["Yağ", None], "tl": [1250.5, 900.0]})
     out = display_df(df)
-    assert list(out["km"]) == [15000, EMPTY] and list(out["not"]) == ["Yağ", EMPTY]
+    assert list(out["km"]) == ["15000", EMPTY] and list(out["not"]) == ["Yağ", EMPTY]
     assert list(out["tl"]) == [1250.5, 900]           # 86900.0 gibi değerler ".0" göstermez
-    assert all(type(v) is int for v in out["km"] if v != EMPTY)
+    assert all(isinstance(v, str) for v in out["km"])  # "—" içeren sütun tek tip (metin)
+
+
+def test_tc54_display_df_is_arrow_compatible():
+    """TC-54: "—" içeren sütunlar Arrow'a çevrilebilir (Render Logs'taki dönüşüm hatası)."""
+    import pyarrow as pa
+    from src.ui.common import display_df
+    df = pd.DataFrame({"Sonraki Km": [152000, None, 86900.0],
+                       "Sonraki Tarih": ["2027-01-07", None, None],
+                       "Km": [132000, 84000, 76500]})
+    out = display_df(df)
+    pa.Table.from_pandas(out)                          # hata vermemeli
+    assert list(out["Sonraki Km"]) == ["152000", "—", "86900"]
+    assert pd.api.types.is_numeric_dtype(pd.Series(list(out["Km"])))  # dolu sütun sayı kalır
 
 
 def test_tc50_modules_stay_consistent_after_delete(db):
